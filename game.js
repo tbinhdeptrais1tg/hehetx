@@ -11,7 +11,7 @@
     rounds: 0
   };
 
-  const faces = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+  const diceFaces = ['⚀','⚁','⚂','⚃','⚄','⚅'];
   const dice = [$('die1'), $('die2'), $('die3')];
 
   function updateBalance() {
@@ -41,13 +41,15 @@
     return Math.floor(Math.random() * 6) + 1;
   }
 
-  function addHistory(total, result, status, change) {
+  // change là số xu lời/lỗ thực tế của ván.
+  function addHistory(total, outcome, status, change) {
     state.rounds++;
 
     $('roundCount').textContent = `${state.rounds} ván`;
 
     const list = $('historyList');
     const empty = list.querySelector('.empty-history');
+
     if (empty) empty.remove();
 
     const item = document.createElement('li');
@@ -55,14 +57,12 @@
     const right = document.createElement('strong');
 
     left.textContent =
-      `Ván ${state.rounds}: ${result} · ${total} điểm`;
+      `Ván ${state.rounds}: ${outcome} · ${total} điểm`;
 
     right.textContent =
       `${change > 0 ? '+' : ''}${change.toLocaleString('vi-VN')} xu`;
 
-    right.className =
-      status === 'win' ? 'win' :
-      status === 'draw' ? 'draw' : 'loss';
+    right.className = status;
 
     item.append(left, right);
     list.prepend(item);
@@ -91,7 +91,7 @@
 
     state.busy = true;
 
-    // Thu tiền cược trước khi lắc.
+    // Trừ tiền cược đúng một lần.
     state.balance -= bet;
     updateBalance();
 
@@ -105,16 +105,20 @@
     const stage = document.querySelector('.dice-stage');
     stage.classList.add('shaking');
 
-    setStatus('Đang lắc xúc xắc...');
+    setStatus('Đang lắc xúc xắc... chờ kết quả!');
 
-    // Kết quả chỉ được công bố sau hiệu ứng.
-    const values = [randomDie(), randomDie(), randomDie()];
+    // Tạo kết quả ngẫu nhiên, chỉ công bố sau hiệu ứng.
+    const values = [
+      randomDie(),
+      randomDie(),
+      randomDie()
+    ];
 
     window.setTimeout(() => {
       stage.classList.remove('shaking');
 
       values.forEach((value, index) => {
-        dice[index].textContent = faces[value - 1];
+        dice[index].textContent = diceFaces[value - 1];
       });
 
       const total = values.reduce((sum, value) => sum + value, 0);
@@ -130,18 +134,19 @@
       let message;
 
       if (triple) {
-        // Bộ ba: hòa, hoàn lại tiền cược.
+        // Bộ ba: hoàn lại tiền cược.
+        state.balance += bet;
         status = 'draw';
         change = 0;
-        state.balance += bet;
-        message = 'BỘ BA — HÒA, HOÀN TIỀN CƯỢC!';
+        message = 'BỘ BA — HÒA, HOÀN TIỀN!';
       } else {
+        // So sánh đúng giá trị không dấu: tai / xiu.
         const won =
           (total >= 11 && state.selected === 'tai') ||
           (total <= 10 && state.selected === 'xiu');
 
         if (won) {
-          // Tổng nhận lại là 2 lần cược.
+          // Hoàn cược + thưởng bằng tiền cược.
           state.balance += bet * 2;
           status = 'win';
           change = bet;
@@ -159,6 +164,7 @@
         `${values.join(' + ')} = ${total} · ${message}`
       );
 
+      // Lịch sử ghi số xu lời/lỗ thực tế.
       addHistory(
         total,
         triple ? 'BỘ BA' : outcome,
@@ -197,7 +203,7 @@
     $('betAmount').value = 100;
 
     dice.forEach((die, index) => {
-      die.textContent = faces[index];
+      die.textContent = diceFaces[index];
     });
 
     document.querySelectorAll('.choice').forEach(button => {
