@@ -5,7 +5,7 @@
   const $ = id => document.getElementById(id);
 
   const state = {
-    balance: 1000,
+    balance: 1000000000,
     selected: null,
     busy: false,
     rounds: 0
