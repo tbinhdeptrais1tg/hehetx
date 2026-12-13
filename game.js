@@ -65,7 +65,14 @@
   (total >= 11 && state.selected === 'tai') ||
   (total <= 10 && state.selected === 'xiu')
 );
-      if (won) state.balance += bet * 2;
+
+if (triple) {
+  state.balance += bet;
+} else if (won) {
+  state.balance += bet * 2;
+}
+
+updateBalance();
       updateBalance();
       setStatus(`${values.join(' + ')} = ${total} · ${triple ? 'BỘ BA — HÒA' : outcome + (won ? ' — BẠN THẮNG!' : ' — BẠN THUA!')}`);
       addHistory(total, triple ? 'BỘ BA' : outcome, won, bet);
