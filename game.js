@@ -101,7 +101,7 @@
   updateBalance();
 
   // Tùy chọn tải cấu hình JSON; game vẫn chạy với giá trị mặc định nếu host chặn fetch.
-  fetch('data/config.json').then((response) => {
+  fetch('config.json').then((response) => {
     if (!response.ok) throw new Error('Không tải được cấu hình');
     return response.json();
   }).then((config) => {
