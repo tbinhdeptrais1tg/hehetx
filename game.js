@@ -61,7 +61,10 @@
       const total = values.reduce((sum, value) => sum + value, 0);
       const triple = values[0] === values[1] && values[1] === values[2];
       const outcome = total >= 11 ? 'TÀI' : 'XỈU';
-      const won = !triple && outcome.toLowerCase() === state.selected;
+      const won = !triple && (
+  (total >= 11 && state.selected === 'tai') ||
+  (total <= 10 && state.selected === 'xiu')
+);
       if (won) state.balance += bet * 2;
       updateBalance();
       setStatus(`${values.join(' + ')} = ${total} · ${triple ? 'BỘ BA — HÒA' : outcome + (won ? ' — BẠN THẮNG!' : ' — BẠN THUA!')}`);
