@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071b16">
+  <meta name="description" content="Game Tài Xỉu demo giải trí với xu ảo.">
+  <title>Tài Xỉu Casino — Demo</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="eyebrow">VIRTUAL COIN • DEMO ONLY</div>
+      <h1>🎲 TÀI XỈU CASINO</h1>
+      <p class="subtitle">Thử vận may với 3 viên xúc xắc</p>
+    </header>
+
+    <section class="wallet panel" aria-label="Ví xu">
+      <div><span class="muted">SỐ DƯ CỦA BẠN</span><strong class="balance"><span id="balance">1000</span> <small>🪙 xu</small></strong></div>
+      <button id="resetButton" class="button button-quiet" type="button">Chơi lại</button>
+    </section>
+
+    <section class="game panel">
+      <h2>Chọn cửa cược</h2>
+      <div class="choices" role="group" aria-label="Chọn Tài hoặc Xỉu">
+        <button class="choice choice-tai" data-choice="tai" type="button" aria-pressed="false"><span>🔴</span><b>TÀI</b><small>11–17 điểm</small></button>
+        <button class="choice choice-xiu" data-choice="xiu" type="button" aria-pressed="false"><span>🔵</span><b>XỈU</b><small>4–10 điểm</small></button>
+      </div>
+      <label class="bet-label" for="betAmount">Số xu muốn cược</label>
+      <div class="bet-row"><input id="betAmount" type="number" inputmode="numeric" min="1" step="1" value="100"><button class="button button-max" id="maxButton" type="button">TỐI ĐA</button></div>
+
+      <div class="dice-stage" aria-label="Khu vực xúc xắc">
+        <div class="dice-cup" id="diceCup" aria-hidden="true">🎲</div>
+        <div class="dice-row" id="diceRow" aria-live="polite">
+          <div class="die" id="die1">⚀</div><div class="die" id="die2">⚁</div><div class="die" id="die3">⚂</div>
+        </div>
+      </div>
+      <p class="status" id="status" aria-live="polite">Chọn Tài hoặc Xỉu để bắt đầu.</p>
+      <button class="button button-roll" id="rollButton" type="button">LẮC XÚC XẮC</button>
+      <p class="rules">Tài: tổng từ 11 đến 17 · Xỉu: tổng từ 4 đến 10. Bộ ba đồng nhất là trường hợp đặc biệt, không tính thắng trong bản demo.</p>
+    </section>
+
+    <section class="panel history-panel">
+      <div class="history-heading"><h2>Lịch sử ván chơi</h2><span class="muted" id="roundCount">0 ván</span></div>
+      <ol id="historyList" class="history-list"><li class="empty-history">Chưa có ván nào.</li></ol>
+    </section>
+    <footer>Phiên bản demo giải trí · Chỉ dùng xu ảo · Không nạp/rút tiền thật</footer>
+  </main>
+  <script src="js/game.js" defer></script>
+</body>
+</html>

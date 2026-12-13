@@ -1,0 +1,18 @@
+{
+  "gameName": "Tài Xỉu Casino Demo",
+  "version": "1.0.0",
+  "startingCoins": 1000,
+  "currencyName": "xu",
+  "minimumBet": 1,
+  "rules": {
+    "diceCount": 3,
+    "facesPerDie": 6,
+    "taiMin": 11,
+    "taiMax": 17,
+    "xiuMin": 4,
+    "xiuMax": 10,
+    "tripleIsSpecial": true,
+    "winPayoutIncludingStake": 2
+  },
+  "realMoney": false
+}
